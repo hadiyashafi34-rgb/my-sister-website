@@ -1,1 +1,120 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World of Memories 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#f7b8cc;--rose:#c94f78;--cream:#fff8f4;--ink:#563747;--lilac:#e9dafa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 10% 10%,#ffe5ed,transparent 35%),radial-gradient(circle at 90% 30%,#eee3ff,transparent 32%),var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif}
+section{min-height:100vh;padding:80px 22px;display:flex;align-items:center;justify-content:center;position:relative}
+.wrap{width:min(900px,100%);margin:auto;text-align:center}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:.75rem;color:var(--rose);font-weight:700}
+h1{font-size:clamp(2.5rem,8vw,5.3rem);line-height:1.05;margin:16px 0}
+h2{font-size:clamp(2rem,6vw,3.5rem);margin:12px 0}
+p{line-height:1.8;font-size:1.05rem}
+.btn{border:0;border-radius:999px;padding:14px 24px;background:var(--rose);color:white;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px #c94f7830;transition:.2s}
+.btn:hover{transform:translateY(-3px)}.btn.secondary{background:white;color:var(--rose);border:1px solid #f2c3d2}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.note{display:inline-block;background:#fff9;border:1px solid #f5d7e2;border-radius:18px;padding:12px 18px;margin-top:18px}
+.hero-card{background:#ffffffa8;backdrop-filter:blur(8px);border:1px solid white;border-radius:32px;padding:clamp(25px,6vw,55px);box-shadow:0 18px 60px #b76b8520}
+.heart{font-size:4rem;display:inline-block;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.floating{position:fixed;bottom:-30px;pointer-events:none;z-index:0;animation:float linear forwards;opacity:.6}
+.content{position:relative;z-index:1}
+.timeline{max-width:680px;margin:35px auto;text-align:left}
+.memory{display:grid;grid-template-columns:52px 1fr;gap:14px;margin:20px 0}
+.memory .dot{background:#fff;border:2px solid var(--pink);border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
+.memory .card{background:#fff9;border:1px solid #f5d7e2;border-radius:20px;padding:18px 22px}
+.memory h3{margin:0 0 7px;font-size:1.25rem}.memory p{margin:0;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:35px 0}
+.reason{background:white;border-radius:22px;padding:25px 20px;box-shadow:0 8px 25px #b76b8514;transform:rotate(var(--tilt));border:1px solid #f8e0e8}
+.reason .emoji{font-size:2rem}.reason h3{margin:10px 0}.reason p{font-size:.92rem;margin:0}
+.photo-box{border:2px dashed #e7a7bf;border-radius:24px;padding:20px;background:#fff9;margin:25px auto;max-width:620px}
+.photo-box img{max-width:100%;max-height:340px;border-radius:16px;display:none;margin:15px auto}
+input[type=file]{max-width:100%;margin:10px}
+.letter{display:none;background:#fffdf8;border:1px solid #f1d8c5;border-radius:8px;padding:clamp(25px,7vw,55px);max-width:650px;margin:25px auto;text-align:left;box-shadow:0 12px 35px #7c4d5b16}
+.letter p{font-family:'Playfair Display',serif;font-size:1.1rem}
+footer{padding:30px;text-align:center;color:#a86d84;font-size:.85rem}
+.small{font-size:.85rem;color:#a16c80}
+@media(max-width:520px){section{padding:65px 16px}.memory{grid-template-columns:42px 1fr}.memory .dot{width:38px;height:38px}}
+</style>
+</head>
+<body>
+<div class="content">
+<section id="home">
+<div class="wrap hero-card">
+<div class="eyebrow">a tiny surprise, made with a lot of love</div>
+<h1>Helloooo<br>my sweet sisterrr! 💗</h1>
+<p>I made a little corner of the internet…<br>just for you, and all our memories.</p>
+<p><strong>Do you want to see it?</strong></p>
+<div class="buttons"><button class="btn" onclick="goTo('surprise')">Yessss, show me! 💌</button><button class="btn secondary" onclick="nope()">No 🙈</button></div>
+<div id="noMsg" class="note" hidden>Too lateee, this surprise is yours! 🥹💗</div>
+</div>
+</section>
+<section id="surprise">
+<div class="wrap hero-card">
+<div class="eyebrow">one little thing before we begin</div>
+<h2>ARE YOU READY?</h2><p>For a tiny trip through our world?</p>
+<div class="heart">💗</div>
+<div class="buttons"><button class="btn" onclick="goTo('memories')">Tap here to open 💌</button></div>
+</div>
+</section>
+<section id="memories">
+<div class="wrap">
+<div class="eyebrow">chapter one</div><h2>Our Memory Thread 🎀</h2>
+<p>Psst… keep scrolling. There's more love tucked away below.</p>
+<div class="timeline">
+<div class="memory"><div class="dot">🌷</div><div class="card"><h3>Our little beginnings</h3><p>From the very start, life has been a little brighter with you in it. Add a childhood memory here.</p></div></div>
+<div class="memory"><div class="dot">😂</div><div class="card"><h3>The laugh-until-we-cry moments</h3><p>Those silly jokes and moments only we understand. I wouldn't trade them for anything.</p></div></div>
+<div class="memory"><div class="dot">🫶</div><div class="card"><h3>When you were there for me</h3><p>Thank you for being my safe place, even in ways you may not realize.</p></div></div>
+<div class="memory"><div class="dot">✨</div><div class="card"><h3>Still making memories</h3><p>Our story isn't finished. There are so many more little adventures waiting for us.</p></div></div>
+</div>
+<div class="photo-box"><strong>Add a photo of you two 📸</strong><p class="small">Choose an image from your phone or computer. It appears here on this page.</p><input type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photo" alt="Your sister memory photo"></div>
+<button class="btn" onclick="goTo('reasons')">Next →</button>
+</div>
+</section>
+<section id="reasons">
+<div class="wrap">
+<div class="eyebrow">chapter two</div><h2>Why my world is better with you ♡</h2>
+<p>Four tiny reminders (and honestly, there are a million more).</p>
+<div class="cards">
+<div class="reason" style="--tilt:-2deg"><div class="emoji">🩷</div><h3>Your heart</h3><p>You care in your own beautiful way, and that means more than words.</p></div>
+<div class="reason" style="--tilt:1.5deg"><div class="emoji">🤣</div><h3>Your chaos</h3><p>You make ordinary days funny, loud, and unforgettable.</p></div>
+<div class="reason" style="--tilt:-1deg"><div class="emoji">🧸</div><h3>My comfort person</h3><p>With you, I can just be myself. No pretending, ever.</p></div>
+<div class="reason" style="--tilt:2deg"><div class="emoji">🌸</div><h3>Simply you</h3><p>I love you not for what you do, but for who you are.</p></div>
+</div>
+<button class="btn" onclick="goTo('letterSection')">And lastly, from the bottom of my heart…</button>
+</div>
+</section>
+<section id="letterSection">
+<div class="wrap hero-card">
+<div class="eyebrow">the last little surprise</div><h2>A letter, just for you 💌</h2>
+<p>There's something I want you to know.</p>
+<button class="btn" onclick="openLetter()">Open my letter ♡</button>
+<div class="letter" id="letter">
+<p>My dearest sister,</p>
+<p>I don't say it enough, but having you in my life is one of the sweetest gifts I've ever been given. Thank you for every laugh, every little memory, every time you made life feel less heavy.</p>
+<p>No matter where life takes us or how much things change, you'll always have a special place in my heart. I hope you never forget how loved, precious, and irreplaceable you are to me.</p>
+<p>Here's to all the memories we've made, and all the ones still waiting for us. I love you more than this little website could ever say. 🩷</p>
+<p>Forever your sister,<br><strong>Your name here ♡</strong></p>
+</div>
+<div class="heart">💗</div><p><strong>Love youuu so so much, sis! 🌷</strong></p>
+<button class="btn secondary" onclick="goTo('home')">Back to the beginning ↺</button>
+</div>
+</section>
+<footer>🎀 A Little World of Memories • made with love, just for you 💗</footer>
+</div>
+<script>
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function nope(){document.getElementById('noMsg').hidden=false}
+function openLetter(){document.getElementById('letter').style.display='block';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});hearts()}
+function previewPhoto(event){const file=event.target.files[0];if(!file)return;const img=document.getElementById('photo');img.src=URL.createObjectURL(file);img.style.display='block'}
+function hearts(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='floating';e.textContent=['💗','🌸','💕','✨'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(3+Math.random()*3)+'s';e.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+setInterval(()=>{const e=document.createElement('span');e.className='floating';e.textContent=['♡','🌸','✨'][Math.floor(Math.random()*3)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(7+Math.random()*5)+'s';e.style.fontSize=(12+Math.random()*15)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),12000)},1500);
+</script>
+</body>
+</html>
